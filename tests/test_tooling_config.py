@@ -60,5 +60,5 @@ def test_repo_dogfoods_changelog_config():
         "path": "CHANGELOG.md",
         "heading": "## Latest Changes",
         "ai_provider": "none",
-        "ai_model": "gpt-4.1-2025-04-14",
+        "ai_model": "gpt-6.1-terra",
     }

@@ -38,8 +38,8 @@ jobs:
           # pull_request_id: ''                # which PR to act on; auto-extracted from the event payload, only needed for manual/workflow_dispatch-style runs
           allowed_users: devsetgo               # only run for PRs authored by this account; empty would mean "run for everyone"
           overwrite_description: true           # regenerate the description on every push, not just once when it's empty - this repo is actively dogfooding the action
-          openai_model: 'gpt-5-mini'          # default model; any chat-completions-compatible model works (gpt-4o-mini, gpt-4.1, etc.)
-          temperature: '0.6'                  # creativity for classic (non-reasoning) models; ignored for reasoning models like our default gpt-5-mini
+          openai_model: 'gpt-6-luna'          # low-cost current model (replaces deprecated gpt-5-mini); any chat-completions-compatible model works (gpt-6.1-terra, gpt-6.2-sol, etc.)
+          temperature: '0.6'                  # creativity for classic (non-reasoning) models; ignored by reasoning models
           max_tokens: '2000'                  # output token budget; reasoning models spend part of this on hidden reasoning before any visible output
           max_diff_tokens: '6000'             # how much of the PR diff (by real token count) gets sent to the model
           exclude_patterns: '*.lock,package-lock.json,yarn.lock,pnpm-lock.yaml,*.min.js,*.svg,*.png,*.jpg,*.jpeg,*.gif,*.ico,dist/*,build/*'  # default noise filter for the diff

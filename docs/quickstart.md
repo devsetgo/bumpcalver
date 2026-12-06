@@ -25,7 +25,7 @@ enabled = true
 path = "CHANGELOG.md"
 heading = "## Latest Changes"
 ai_provider = "none"
-ai_model = "gpt-4.1-2025-04-14"
+ai_model = "gpt-6.1-terra"
 
 [[tool.bumpcalver.file]]
 path = "pyproject.toml"
@@ -67,7 +67,7 @@ This configuration tells **BumpCalver** how to format your version strings, whic
    ```toml
    [tool.bumpcalver.changelog]
    ai_provider = "openai"
-   ai_model = "gpt-4.1-2025-04-14"
+   ai_model = "gpt-6.1-terra"
    ```
 
 2. Export the API key in the shell that runs `bumpcalver`:
