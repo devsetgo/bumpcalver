@@ -147,7 +147,7 @@ enabled = true
 path = "CHANGELOG.md"
 heading = "## Latest Changes"
 ai_provider = "none"
-ai_model = "gpt-4.1-2025-04-14"
+ai_model = "gpt-6.1-terra"
 
 [[tool.bumpcalver.file]]
 path = "pyproject.toml"
@@ -215,7 +215,7 @@ This example uses the deterministic local changelog draft by default, so no exte
 1. Open your project config, typically `pyproject.toml`.
 2. Find the `[tool.bumpcalver.changelog]` section.
 3. Change `ai_provider = "none"` to `ai_provider = "openai"`.
-4. Keep `ai_model` set to the model you want, for example `gpt-4.1-2025-04-14`.
+4. Keep `ai_model` set to the model you want, for example `gpt-6.1-terra`.
 5. In the same shell or terminal where you will run `bumpcalver`, export the key:
 
    ```bash

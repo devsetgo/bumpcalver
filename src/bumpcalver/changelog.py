@@ -20,7 +20,7 @@ from urllib import request as urllib_request
 from zoneinfo import ZoneInfo
 
 OPENAI_API_ENV_VAR = "OPENAI_API_KEY"
-DEFAULT_OPENAI_MODEL = "gpt-4.1-2025-04-14"
+DEFAULT_OPENAI_MODEL = "gpt-6.1-terra"
 
 
 @dataclass(frozen=True)
@@ -269,8 +269,11 @@ def _rewrite_entry_with_openai(
                 ),
             },
         ],
-        "max_tokens": 800,
-        "temperature": 0.3,
+        # Current OpenAI models reject `max_tokens` and any non-default
+        # `temperature` on chat completions. Reasoning models also spend part
+        # of this budget on hidden reasoning, so it leaves room beyond the
+        # ~800 tokens a changelog entry needs.
+        "max_completion_tokens": 2000,
     }
     request = urllib_request.Request(
         "https://api.openai.com/v1/chat/completions",

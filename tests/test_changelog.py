@@ -75,7 +75,7 @@ def test_build_changelog_update_uses_openai_rewrite(monkeypatch, tmp_path):
         heading="## Latest Changes",
         timezone="UTC",
         ai_provider="openai",
-        ai_model="gpt-4.1-2025-04-14",
+        ai_model="gpt-6.1-terra",
     )
 
     assert "Rewritten by AI" in update.updated_content
@@ -176,7 +176,7 @@ def test_rewrite_entry_with_openai_requires_api_key(monkeypatch):
             version="2026.09.19",
             commit_subjects=["Add feature"],
             previous_tag=None,
-            model="gpt-4.1-2025-04-14",
+            model="gpt-6.1-terra",
         )
 
 
@@ -194,7 +194,7 @@ def test_rewrite_entry_with_openai_handles_url_errors(monkeypatch):
             version="2026.09.19",
             commit_subjects=["Add feature"],
             previous_tag=None,
-            model="gpt-4.1-2025-04-14",
+            model="gpt-6.1-terra",
         )
 
 
@@ -221,7 +221,7 @@ def test_rewrite_entry_with_openai_rejects_non_object_response(monkeypatch):
             version="2026.09.19",
             commit_subjects=["Add feature"],
             previous_tag=None,
-            model="gpt-4.1-2025-04-14",
+            model="gpt-6.1-terra",
         )
 
 
@@ -249,7 +249,7 @@ def test_rewrite_entry_with_openai_rejects_empty_content(monkeypatch):
             version="2026.09.19",
             commit_subjects=["Add feature"],
             previous_tag=None,
-            model="gpt-4.1-2025-04-14",
+            model="gpt-6.1-terra",
         )
 
 
@@ -277,7 +277,7 @@ def test_rewrite_entry_with_openai_rejects_invalid_markdown(monkeypatch):
             version="2026.09.19",
             commit_subjects=["Add feature"],
             previous_tag=None,
-            model="gpt-4.1-2025-04-14",
+            model="gpt-6.1-terra",
         )
 
 
@@ -312,10 +312,10 @@ def test_rewrite_entry_with_openai_returns_rewritten_markdown(monkeypatch):
         version="2026.09.19",
         commit_subjects=["Add feature"],
         previous_tag="v2026.09.18.001",
-        model="gpt-4.1-2025-04-14",
+        model="gpt-6.1-terra",
     )
 
     assert captured["url"] == "https://api.openai.com/v1/chat/completions"
-    assert captured["body"]["model"] == "gpt-4.1-2025-04-14"
+    assert captured["body"]["model"] == "gpt-6.1-terra"
     assert result.endswith("\n")
     assert "Rewritten" in result

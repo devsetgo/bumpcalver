@@ -285,7 +285,7 @@ def test_load_config_reads_changelog_defaults(monkeypatch):
                     "path": "docs/CHANGELOG.md",
                     "heading": "## Unreleased",
                     "ai_provider": "openai",
-                    "ai_model": "gpt-4.1-2025-04-14",
+                    "ai_model": "gpt-6.1-terra",
                 },
             }
         }
@@ -300,7 +300,7 @@ def test_load_config_reads_changelog_defaults(monkeypatch):
         "path": "docs/CHANGELOG.md",
         "heading": "## Unreleased",
         "ai_provider": "openai",
-        "ai_model": "gpt-4.1-2025-04-14",
+        "ai_model": "gpt-6.1-terra",
     }
 
 
