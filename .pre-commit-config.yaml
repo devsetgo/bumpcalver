@@ -19,7 +19,7 @@ repos:
     # Pinned to match the `ruff` version in requirements.txt — the previous
     # v0.1.5 pin here was over four years stale relative to that, so this
     # hook had drifted from what `ruff`-the-CLI actually checks locally.
-    rev: v0.15.12
+    rev: v0.17.7
     hooks:
       - id: ruff-check
         args: [--fix, --exit-non-zero-on-fix, --show-fixes]
