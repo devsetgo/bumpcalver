@@ -1,39 +1,96 @@
-# Basic dependabot.yml file with
-# minimum configuration for two package managers
-
+# Dependabot: the fleet standard (devsetgo/fleet). Weekly on Saturday,
+# one grouped PR per ecosystem for minor+patch updates, majors on their own.
+# Labels on new ecosystems are Dependabot's defaults.
 version: 2
 updates:
-  # Enable version updates for pip
   - package-ecosystem: "pip"
-    # Look for `requirements`in directory
     directory: "/"
-    # Check the pypi for updates
+    schedule:
+      interval: "weekly"
+      day: "saturday"
+      time: "04:00"
+      timezone: "America/New_York"
     labels:
       - "pip"
       - "dependencies"
     commit-message:
-      # Prefix all commit messages with "pip"
-      prefix: "pip"
-      include: "scope"
-    schedule:
-      interval: 'monthly'
-      day: 'saturday'
-      time: "04:00"
-      timezone: "America/New_York"
-    # schedule:
-    #   cron: '0 0 5 ? 1/1 SAT#1 *'
-  # packages:
+      prefix: "chore(deps)"
+    groups:
+      pip-minor-patch:
+        applies-to: version-updates
+        update-types:
+          - "minor"
+          - "patch"
+
   - package-ecosystem: "github-actions"
     directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "saturday"
+      time: "04:00"
+      timezone: "America/New_York"
     labels:
       - "github actions"
       - "dependencies"
     commit-message:
-      # Prefix all commit messages with "pip"
-      prefix: "github actions"
-      include: "scope"
+      prefix: "ci(deps)"
+    groups:
+      github-actions-minor-patch:
+        applies-to: version-updates
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "docker"
+    directory: "/.devcontainer"
     schedule:
-      interval: 'monthly'
-      day: 'saturday'
+      interval: "weekly"
+      day: "saturday"
       time: "04:00"
       timezone: "America/New_York"
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      docker-minor-patch:
+        applies-to: version-updates
+        update-types:
+          - "minor"
+          - "patch"
+    ignore:
+      # Python version bumps are deliberate, not a weekly grouped PR.
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "mcr.microsoft.com/devcontainers/python"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+
+  - package-ecosystem: "devcontainers"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "saturday"
+      time: "04:00"
+      timezone: "America/New_York"
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      devcontainers-minor-patch:
+        applies-to: version-updates
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "pre-commit"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "saturday"
+      time: "04:00"
+      timezone: "America/New_York"
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      pre-commit-minor-patch:
+        applies-to: version-updates
+        update-types:
+          - "minor"
+          - "patch"
