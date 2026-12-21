@@ -28,7 +28,7 @@ repos:
         exclude: ^(.git|node_modules|dist|build|coverage|examples|\.devcontainer|.*\.svg)/
 
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v2.3.0
+    rev: v2.5.0
     hooks:
       - id: mypy
         additional_dependencies: [types-PyYAML, types-toml]
